@@ -4,7 +4,7 @@ namespace FirstLab.Tests;
 
 public class PressureMeasurementTests
 {
-    private static readonly DateTime Date = new(2024, 1, 2);
+    private static readonly DateTime Date = new(2026, 9, 11);
 
     [Fact]
     public void ToString_BaseMeasurement_ContainsOnlyCommonFields()
@@ -14,7 +14,7 @@ public class PressureMeasurementTests
         var text = measurement.ToString();
 
         Assert.StartsWith("Pressure", text);
-        Assert.Contains("Date: 02.01.2024", text);
+        Assert.Contains("Date: 11.09.2026", text);
         Assert.Contains("Value: 760", text);
         Assert.DoesNotContain("Latitude", text);
     }
