@@ -19,12 +19,6 @@ public static class PressureParser
             _ => throw new FormatException($"Неизвестный тип измерения: '{parts[0]}'"),
         };
     }
-    
-    private static bool IsBlankOrComment(string line)
-    {
-        var trimmed = line.Trim();
-        return trimmed.Length == 0 || trimmed.StartsWith('#');
-    }
 
     private static string[] SplitLine(string line)
     {
