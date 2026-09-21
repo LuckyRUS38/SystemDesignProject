@@ -42,7 +42,7 @@ public static class PressureParser
     private static string[] SplitLine(string line)
     {
         if (string.IsNullOrWhiteSpace(line))
-            throw new ArgumentNullException(nameof(line), "Данные пустые и отсутствуют");
+            throw new ArgumentException("Данные пустые и отсутствуют", nameof(line));
 
         return line.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
     }
@@ -95,7 +95,8 @@ public static class PressureParser
 
     private static double ParseDouble(string numberStr, string fieldName)
     {
-        if (!double.TryParse(numberStr, NumberStyles.Float, CultureInfo.InvariantCulture, out var number))
+        if (!double.TryParse(numberStr, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+            || !double.IsFinite(number))
             throw new FormatException($"Invalid {fieldName}: '{numberStr}'");
 
         return number;
