@@ -19,20 +19,7 @@ public static class PressureParser
             _ => throw new FormatException($"Неизвестный тип измерения: '{parts[0]}'"),
         };
     }
-
-    public static List<PressureMeasurement> ParseLines(IEnumerable<string> lines)
-    {
-        var result = new List<PressureMeasurement>();
-
-        foreach (var line in lines)
-        {
-            if (IsBlankOrComment(line)) continue;
-            result.Add(Parse(line));
-        }
-
-        return result;
-    }
-
+    
     private static bool IsBlankOrComment(string line)
     {
         var trimmed = line.Trim();
