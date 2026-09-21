@@ -1,4 +1,3 @@
-using FirstLab;
 using FirstLab.Models;
 
 namespace FirstLab.Tests;
