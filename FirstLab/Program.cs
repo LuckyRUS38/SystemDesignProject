@@ -1,8 +1,11 @@
+using FirstLab.Menu;
 using FirstLab.Models;
+
+using MenuModel = FirstLab.Menu.Menu;
 
 namespace FirstLab;
 
-internal class Program
+public class Program
 {
     private const string ExitCommand1 = "exit";
     private const string ExitCommand2 = "quit";
@@ -17,7 +20,14 @@ internal class Program
     private static void Main(string[] args)
     {
         PrintWelcome();
-        RunInputLoop();
+
+        var menu = MenuModel.Create();
+
+        while (true)
+        {
+            menu.Print();
+            menu.Select();
+        }
     }
 
     private static void PrintWelcome()
@@ -130,7 +140,7 @@ internal class Program
         }
     }
 
-    private static void PrintAllMeasurements()
+    public static void PrintAllMeasurements()
     {
         Console.WriteLine("-=-=-=-=-=-=-=-=-");
         foreach (var pressureMeasure in Pressures)

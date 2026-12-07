@@ -1,5 +1,4 @@
 <Solution>
   <Project Path="FirstLab.Tests/FirstLab.Tests.csproj" />
   <Project Path="FirstLab/FirstLab.csproj" />
-  <Project Path="Test/Test.csproj" />
 </Solution>
