@@ -1,12 +1,13 @@
 namespace FirstLab.Menu;
 
-public class MenuItem
+public abstract class MenuItem
 {
-    public string Name { get; }
-    public virtual void Run() {}
+    public string Text { get; }
 
-    public MenuItem(string text)
+    protected MenuItem(string text)
     {
-        Name = text;
+        Text = text;
     }
+
+    public abstract void Run();
 }
