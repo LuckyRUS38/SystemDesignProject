@@ -39,7 +39,7 @@ public class Program
                           Форматы строк:
                             measure дд.мм.гггг высота(дробное) значение(целое)
                             station дд.мм.гггг высота значение имяСтанции широта долгота isAutomatic(true/false)
-                          Команды: /all, /file <путь>, /batch, exit
+                          Команды теперь доступны через меню.
                           """);
     }
 
@@ -59,7 +59,7 @@ public class Program
         return input is ExitCommand1 or ExitCommand2 or ExitCommand3;
     }
 
-    private static void HandleCommand(string input)
+    public static void HandleCommand(string input)
     {
         if (input == ListCommand)
         {
@@ -79,7 +79,7 @@ public class Program
         }
     }
 
-    private static void HandleSingleLine(string input)
+    public static void HandleSingleLine(string input)
     {
         try
         {
@@ -91,7 +91,7 @@ public class Program
         }
     }
 
-    private static void HandleFileInput(string input)
+    public static void HandleFileInput(string input)
     {
         var path = input[FileCommandPrefix.Length..].Trim();
         if (path.Length == 0)
@@ -110,7 +110,7 @@ public class Program
         }
     }
 
-    private static void HandleBatchInput()
+    public static void HandleBatchInput()
     {
         Console.WriteLine($"Вводите строки, для завершения введите {BatchEndMarker}");
         var lines = ReadUntilMarker(BatchEndMarker);

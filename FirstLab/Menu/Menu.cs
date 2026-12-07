@@ -13,6 +13,9 @@ public class Menu
     {
         var menuItems = new List<MenuItem>
         {
+            new AddMeasurementItem(),
+            new LoadFileItem(),
+            new LoadBatchItem(),
             new PrintAllMeasurementsItem(),
             new ExitItem()
         };
@@ -37,6 +40,11 @@ public class Menu
     {
         Console.Write("Выберите пункт: ");
         var input = Console.ReadLine();
+
+        if (input is null)
+        {
+            Environment.Exit(0);
+        }
 
         if (!int.TryParse(input, out var selectedNumber))
         {
