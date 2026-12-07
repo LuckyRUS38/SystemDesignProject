@@ -2,7 +2,7 @@
 
 ## Кузнецов Артемий Кириллович КИ25-21б — вариант 7
 
-Нужен [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0). Откройте терминал в папке проекта `OperationSystemLabs`.
+Нужен [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0). Откройте терминал/командую строку (консоль) в папке проекта `OperationSystemLabs`.
 
 ### Запустить программу
 
